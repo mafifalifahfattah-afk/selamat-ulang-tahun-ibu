@@ -2,232 +2,387 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selamat Ulang Tahun, Ibu</title>
-    <link rel="stylesheet" href="./css/momLove.css">
-    <link rel="stylesheet" href="./lib/fontawesome-5.15.3/css/all.min.css">
+    <title>Selamat Ulang Tahun, Bu!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        .book-page img {
-            max-width: 100%;
-            height: auto;
-            object-fit: cover;
-            border-radius: 12px;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .page-back img,
-        .page-front img {
-            width: 100%;
-            max-height: 290px;
-            object-fit: cover;
-            margin-top: 10px;
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(160deg, #b87ea0 0%, #9b6485 50%, #7d4a69 100%);
+            color: #36242f;
+            min-height: 100vh;
+            padding: 20px 16px 64px;
+            line-height: 1.65;
         }
-        .portfolio-box .img-box {
-            height: auto !important;
-            max-height: 200px;
-            overflow: hidden;
+        #confetti {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 99;
         }
-        .portfolio-box .info-box {
-            margin: 12px 0 !important;
-        }
-        .portfolio-box .btn-box {
+        .container {
+            max-width: 460px;
+            margin: 0 auto;
             display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
+            flex-direction: column;
+            gap: 18px;
         }
-        .portfolio-box .btn-box .btn {
-            width: auto !important;
-            height: auto !important;
-            padding: 8px 14px;
-            font-size: 0.85rem;
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 26px 22px;
+            box-shadow: 0 14px 32px rgba(42, 16, 32, 0.22);
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #f5e6ef;
+            color: #7d4a69;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            letter-spacing: 0.03em;
+        }
+        .avatar {
+            width: 148px;
+            height: 148px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f0d7e6;
+            margin: 0 auto 14px;
+            display: block;
+        }
+        h1 {
+            font-size: 1.75rem;
+            color: #4a2538;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        h2 {
+            font-size: 1.35rem;
+            color: #4a2538;
+            margin-bottom: 10px;
+        }
+        .sub {
+            font-size: 0.95rem;
+            color: #7d4a69;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        p {
+            font-size: 0.96rem;
+            color: #4a3742;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #7d4a69, #a66d8e);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 8px 18px rgba(74, 37, 56, 0.24);
+        }
+        .btn:active {
+            transform: scale(0.97);
         }
 
-        /* Tampilan rapi khusus layar HP */
-        @media (max-width: 900px) {
-            body {
-                display: block !important;
-                min-height: 100vh;
-                height: auto !important;
-                overflow-y: auto !important;
-                overflow-x: hidden !important;
-                padding: 18px 14px 40px !important;
-            }
-            .wrapper {
-                width: 100% !important;
-                max-width: 460px !important;
-                height: auto !important;
-                margin: 0 auto !important;
-                padding: 0 !important;
-                perspective: none !important;
-                animation: none !important;
-            }
-            .cover {
-                display: none !important;
-            }
-            .book {
-                position: static !important;
-                width: 100% !important;
-                height: auto !important;
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 18px !important;
-                transform: none !important;
-            }
-            .book-page,
-            .book-page.page-left,
-            .book-page.page-right {
-                position: static !important;
-                width: 100% !important;
-                height: auto !important;
-                padding: 0 !important;
-                transform: none !important;
-                box-shadow: none !important;
-                background: transparent !important;
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 18px !important;
-            }
-            .book-page.page-left,
-            .page-front,
-            .page-back {
-                position: static !important;
-                width: 100% !important;
-                height: auto !important;
-                transform: none !important;
-                background: #ffffff !important;
-                border-radius: 18px !important;
-                padding: 24px 20px !important;
-                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
-                backface-visibility: visible !important;
-            }
-            .profile-page img {
-                width: 140px !important;
-                height: 140px !important;
-                border-radius: 50% !important;
-                margin: 0 auto 12px !important;
-                display: block;
-            }
-            .cake {
-                margin: 24px auto !important;
-            }
-            .nextprev-btn,
-            .back-profile,
-            .number-page {
-                display: none !important;
-            }
+        /* Kue ulang tahun rapi di dalam kotaknya sendiri */
+        .cake-box {
+            margin: 22px auto 12px;
+            width: 160px;
+            height: 145px;
+            position: relative;
+        }
+        .plate {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 156px;
+            height: 14px;
+            background: #e6d5df;
+            border-radius: 999px;
+        }
+        .layer-bottom {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 132px;
+            height: 44px;
+            background: #f4b942;
+            border-radius: 10px 10px 14px 14px;
+            border-top: 10px solid #8c4a1c;
+        }
+        .layer-top {
+            position: absolute;
+            bottom: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 36px;
+            background: #f7c963;
+            border-radius: 10px 10px 6px 6px;
+            border-top: 9px solid #8c4a1c;
+        }
+        .candle {
+            position: absolute;
+            bottom: 92px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 30px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 4px, #e63946 4px, #e63946 8px);
+            border-radius: 4px;
+        }
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 16px;
+            background: radial-gradient(circle at 50% 70%, #fff6a9 0%, #ffb703 60%, #fb8500 100%);
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            box-shadow: 0 0 12px #ffb703;
+            animation: flicker 0.4s infinite alternate;
+            transition: opacity 0.35s ease;
+        }
+        .flame.off {
+            opacity: 0;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+        .wish-note {
+            margin-top: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #7d4a69;
+            display: none;
+        }
+        .wish-note.show {
+            display: block;
+        }
+
+        /* Kartu Foto */
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .caption {
+            font-size: 0.95rem;
+            color: #4a3742;
+            font-weight: 500;
+        }
+        .letter {
+            text-align: left;
+        }
+        .letter p + p {
+            margin-top: 12px;
+        }
+        .sign {
+            margin-top: 16px;
+            font-weight: 700;
+            color: #7d4a69;
+            text-align: right;
+        }
+        .music-btn {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 80;
+            background: rgba(255, 255, 255, 0.94);
+            color: #4a2538;
+            border: 1px solid #e6d0dd;
+            padding: 10px 15px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+            font-family: inherit;
         }
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="cover cover-left"></div>
-        <div class="cover cover-right"></div>
+    <canvas id="confetti"></canvas>
+    <button class="music-btn" id="music-btn">🎵 Putar Lagu</button>
 
-        <div class="book">
-            <div class="book-page page-left">
-                <div class="profile-page">
-                    <img src="img/IMG_0244.jpeg" alt="Ibu dan Kakak">
-                    <h1>SELAMAT ULANG TAHUN</h1>
-                    <h3>IBU</h3>
-                    <div class="social-media">
-                        <a href="#">I</a>
-                        <a href="#">B</a>
-                        <a href="#">U</a>
-                        <a href="#"><i class="fas fa-heart"></i></a>
-                    </div>
-                    <p>
-                        Bu, ini hadiah ulang tahun kecil dari Kakak untuk Ibu. Mungkin tidak seberapa, tapi Kakak ingin membuat sesuatu yang spesial khusus untuk Ibu. Terima kasih sudah selalu mendoakan dan menyayangi Kakak setiap hari. Kakak sayang Ibu selalu!
-                    </p>
-                    <div class="btn-box">
-                        <a href="#" class="btn contact-me">&#127873;</a>
-                    </div>
-                </div>
+    <div class="container">
+        <section class="card">
+            <span class="badge">Untuk: Ibu • Dari: Kakak</span>
+            <img class="avatar" src="img/IMG_0244.jpeg" alt="Ibu dan Kakak">
+            <h1>Selamat Ulang Tahun, Bu!</h1>
+            <div class="sub">Sehat &amp; Bahagia Terus Ya, Bu ♥</div>
+            <p>
+                Bu, ini kado kecil dari Kakak buat Ibu. Mungkin nggak seberapa, tapi Kakak pengen bikin sesuatu yang spesial khusus buat Ibu. Makasih ya Bu, udah selalu sabar, selalu doain, dan nggak pernah capek sayang sama Kakak.
+            </p>
+            <button class="btn" id="surprise-btn">🎁 Buka Kejutan</button>
+        </section>
+
+        <section class="card">
+            <h2>Tiup Lilinnya, Bu! 🎂</h2>
+            <p>Ketuk tombol di bawah buat tiup lilinnya ya</p>
+            <div class="cake-box">
+                <div class="candle"><div class="flame" id="flame"></div></div>
+                <div class="layer-top"></div>
+                <div class="layer-bottom"></div>
+                <div class="plate"></div>
             </div>
-
-            <div class="book-page page-right turn" id="turn-1">
-                <div class="page-front">
-                    <h1>Ibu, Sahabat, Rumah Terhangat...</h1>
-                    <div class="cake">
-                        <div class="top-layer"></div>
-                        <div class="middle-layer"></div>
-                        <div class="bottom-layer"></div>
-                        <div class="candle"></div>
-                    </div>
-
-                    <span class="number-page">1</span>
-                    <span class="nextprev-btn" data-page="turn-1"><i class="fas fa-angle-right"></i></span>
-                </div>
-                <div class="page-back">
-                    <h1 class="title">Keluarga</h1>
-                    <img src="img/IMG_0252.jpeg" alt="Ibu dan Kakak">
-
-                    <span class="number-page">2</span>
-                    <span class="nextprev-btn back" data-page="turn-1"><i class="fas fa-angle-left"></i></span>
-                </div>
+            <button class="btn" id="blow-btn">Tiup Lilin &amp; Aamiinkan Doa</button>
+            <div class="wish-note" id="wish-note">
+                Aamiin! Semoga semua doa baik buat Ibu langsung dikabulkan Allah. 🎉💐
             </div>
+        </section>
 
-            <div class="book-page page-right turn" id="turn-2">
-                <div class="page-front">
-                    <h1 class="title">Tempat Cerita</h1>
-                    <img src="img/IMG_2059.jpeg" alt="Momen bersama Ibu">
+        <section class="card photo-card">
+            <h2>Keluarga</h2>
+            <img src="img/IMG_0252.jpeg" alt="Ibu dan Kakak">
+            <p class="caption">Makasih udah selalu jadi tempat pulang paling nyaman buat Kakak.</p>
+        </section>
 
-                    <span class="number-page">3</span>
-                    <span class="nextprev-btn" data-page="turn-2"><i class="fas fa-angle-right"></i></span>
-                </div>
+        <section class="card photo-card">
+            <h2>Tempat Cerita</h2>
+            <img src="img/IMG_2059.jpeg" alt="Momen bersama Ibu">
+            <p class="caption">Di mana pun Kakak melangkah, doa Ibu selalu jadi pegangan paling kuat.</p>
+        </section>
 
-                <div class="page-back">
-                    <h1 class="title">Penopang Hidup</h1>
-                    <img src="img/IMG_2073.jpeg" alt="Ibu dan Ayah">
+        <section class="card photo-card">
+            <h2>Ibu &amp; Ayah</h2>
+            <img src="img/IMG_2073.jpeg" alt="Ibu dan Ayah">
+            <p class="caption">Semoga Ibu sama Ayah selalu sehat, panjang umur, dan bahagia bareng terus ya.</p>
+        </section>
 
-                    <span class="number-page">4</span>
-                    <span class="nextprev-btn back" data-page="turn-2"><i class="fas fa-angle-left"></i></span>
-                </div>
-            </div>
-
-            <div class="book-page page-right turn" id="turn-3">
-                <div class="page-front">
-                    <h1 class="title">Pelindung</h1>
-                    
-                    <div class="portfolio-box">
-                        <div class="img-box">
-                            <img src="img/IMG_0244.jpeg" alt="Ibu dan Kakak">
-                        </div>
-                        
-                        <div class="info-box">
-                            <p>Untuk Ibu tersayang:</p>
-                            <p>"Kasih sayang dan doa yang Ibu berikan sepanjang hidup Kakak selalu menjadi kekuatan di setiap langkah. Berkat Ibu, Kakak bisa sampai di titik ini. Semoga Ibu selalu sehat, panjang umur, dan bahagia. Sayang Ibu!"</p>
-                        </div>
-    
-                        <div class="btn-box">
-                            <a href="#" class="btn">Selamat Ultah, Bu</a>
-                            <a href="#" class="btn">Dari Kakak untuk Ibu</a>
-                        </div>
-                    </div>
-
-                    <span class="number-page">5</span>
-                    <span class="nextprev-btn" data-page="turn-3"><i class="fas fa-angle-right"></i></span>
-                </div>
-
-                <div class="page-back">
-                    <h1 class="title">Hanya Untukmu, Bu!</h1>
-
-                    <div class="contact-box">
-                        <form action="#">
-                            <img src="img/IMG_0252.jpeg" alt="Kenangan bersama Ibu">
-                        </form>
-                        <p class="btn1">SAYANG IBU</p>
-                    </div>
-                    
-                    <span class="number-page">6</span>
-                    <span class="nextprev-btn back" data-page="turn-3"><i class="fas fa-angle-left"></i></span>
-                    <a href="#" class="back-profile">
-                        <p>Awal</p>
-                        <i class="fas fa-user"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
+        <section class="card letter">
+            <h2 style="text-align: center;">Surat Kecil dari Kakak 💌</h2>
+            <p>Buat Ibu tersayang,</p>
+            <p>
+                Selamat ulang tahun ya, Bu. Maaf kalau Kakak kadang masih suka bikin repot atau belum selalu bisa ada di dekat Ibu setiap waktu. Tapi Kakak selalu bersyukur banget punya Ibu.
+            </p>
+            <p>
+                Doa Kakak di hari ulang tahun Ibu ini simpel: semoga Allah selalu jaga kesehatan Ibu, lapangkan rezeki dan hati Ibu, jauhkan Ibu dari rasa capek dan sedih, serta kasih Ibu umur yang berkah. Sehat-sehat terus ya, Bu!
+            </p>
+            <div class="sign">Sayang Ibu selalu, Kakak ♥</div>
+        </section>
     </div>
-    <script src="./js/momLove.js"></script>
+
+    <script>
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let dots = [], raf = null;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function boom(n = 110) {
+            const colors = ['#fff', '#ffd166', '#ef476f', '#06d6a0', '#f78c6b', '#f3d5e5'];
+            for (let i = 0; i < n; i++) {
+                dots.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 100,
+                    s: 6 + Math.random() * 6,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: 2.5 + Math.random() * 3.5,
+                    c: colors[Math.floor(Math.random() * colors.length)],
+                    a: 1
+                });
+            }
+            if (!raf) loop();
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            dots.forEach(d => {
+                d.x += d.vx;
+                d.y += d.vy;
+                if (d.y > canvas.height * 0.8) d.a -= 0.02;
+                ctx.globalAlpha = Math.max(0, d.a);
+                ctx.fillStyle = d.c;
+                ctx.fillRect(d.x, d.y, d.s, d.s);
+            });
+            dots = dots.filter(d => d.y < canvas.height + 20 && d.a > 0);
+            raf = dots.length ? requestAnimationFrame(loop) : null;
+        }
+
+        let audioCtx = null, playing = false, timer = null;
+        const notes = [
+            [261.6, 0.35], [261.6, 0.25], [293.7, 0.55], [261.6, 0.55], [349.2, 0.55], [329.6, 0.95],
+            [261.6, 0.35], [261.6, 0.25], [293.7, 0.55], [261.6, 0.55], [392.0, 0.55], [349.2, 0.95],
+            [261.6, 0.35], [261.6, 0.25], [523.3, 0.55], [440.0, 0.55], [349.2, 0.55], [329.6, 0.55], [293.7, 0.9],
+            [466.2, 0.35], [466.2, 0.25], [440.0, 0.55], [349.2, 0.55], [392.0, 0.55], [349.2, 1.0]
+        ];
+
+        function playSong() {
+            if (!playing) return;
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            let t = audioCtx.currentTime + 0.05, total = 0;
+            notes.forEach(([f, d]) => {
+                const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(f, t);
+                g.gain.setValueAtTime(0.001, t);
+                g.gain.exponentialRampToValueAtTime(0.08, t + 0.04);
+                g.gain.exponentialRampToValueAtTime(0.001, t + d * 0.9);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(t); o.stop(t + d);
+                t += d; total += d;
+            });
+            timer = setTimeout(() => { if (playing) playSong(); }, total * 1000 + 800);
+        }
+
+        const musicBtn = document.getElementById('music-btn');
+        function toggleMusic(forcePlay = false) {
+            if (forcePlay && playing) return;
+            if (!playing || forcePlay) {
+                playing = true;
+                playSong();
+                musicBtn.textContent = '⏸️ Hentikan Lagu';
+            } else {
+                playing = false;
+                clearTimeout(timer);
+                if (audioCtx) audioCtx.suspend();
+                musicBtn.textContent = '🎵 Putar Lagu';
+            }
+        }
+        musicBtn.addEventListener('click', () => toggleMusic(false));
+
+        document.getElementById('surprise-btn').addEventListener('click', () => {
+            boom(120);
+            toggleMusic(true);
+        });
+
+        document.getElementById('blow-btn').addEventListener('click', () => {
+            document.getElementById('flame').classList.add('off');
+            document.getElementById('wish-note').classList.add('show');
+            document.getElementById('blow-btn').textContent = 'Lilin Sudah Ditiup 🎉';
+            boom(130);
+            toggleMusic(true);
+        });
+    </script>
 </body>
 </html>
