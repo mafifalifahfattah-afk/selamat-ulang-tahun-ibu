@@ -7,6 +7,116 @@
     <title>Selamat Ulang Tahun, Ibu</title>
     <link rel="stylesheet" href="./css/momLove.css">
     <link rel="stylesheet" href="./lib/fontawesome-5.15.3/css/all.min.css">
+    <style>
+        .book-page img {
+            max-width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .page-back img,
+        .page-front img {
+            width: 100%;
+            max-height: 290px;
+            object-fit: cover;
+            margin-top: 10px;
+        }
+        .portfolio-box .img-box {
+            height: auto !important;
+            max-height: 200px;
+            overflow: hidden;
+        }
+        .portfolio-box .info-box {
+            margin: 12px 0 !important;
+        }
+        .portfolio-box .btn-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .portfolio-box .btn-box .btn {
+            width: auto !important;
+            height: auto !important;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+        }
+
+        /* Tampilan rapi khusus layar HP */
+        @media (max-width: 900px) {
+            body {
+                display: block !important;
+                min-height: 100vh;
+                height: auto !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                padding: 18px 14px 40px !important;
+            }
+            .wrapper {
+                width: 100% !important;
+                max-width: 460px !important;
+                height: auto !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                perspective: none !important;
+                animation: none !important;
+            }
+            .cover {
+                display: none !important;
+            }
+            .book {
+                position: static !important;
+                width: 100% !important;
+                height: auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 18px !important;
+                transform: none !important;
+            }
+            .book-page,
+            .book-page.page-left,
+            .book-page.page-right {
+                position: static !important;
+                width: 100% !important;
+                height: auto !important;
+                padding: 0 !important;
+                transform: none !important;
+                box-shadow: none !important;
+                background: transparent !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 18px !important;
+            }
+            .book-page.page-left,
+            .page-front,
+            .page-back {
+                position: static !important;
+                width: 100% !important;
+                height: auto !important;
+                transform: none !important;
+                background: #ffffff !important;
+                border-radius: 18px !important;
+                padding: 24px 20px !important;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
+                backface-visibility: visible !important;
+            }
+            .profile-page img {
+                width: 140px !important;
+                height: 140px !important;
+                border-radius: 50% !important;
+                margin: 0 auto 12px !important;
+                display: block;
+            }
+            .cake {
+                margin: 24px auto !important;
+            }
+            .nextprev-btn,
+            .back-profile,
+            .number-page {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="wrapper">
@@ -49,7 +159,7 @@
                 </div>
                 <div class="page-back">
                     <h1 class="title">Keluarga</h1>
-                    <img src="img/IMG_0252.jpeg" alt="Ibu dan Kakak" width="400px" height="400px">
+                    <img src="img/IMG_0252.jpeg" alt="Ibu dan Kakak">
 
                     <span class="number-page">2</span>
                     <span class="nextprev-btn back" data-page="turn-1"><i class="fas fa-angle-left"></i></span>
@@ -59,7 +169,7 @@
             <div class="book-page page-right turn" id="turn-2">
                 <div class="page-front">
                     <h1 class="title">Tempat Cerita</h1>
-                    <img src="img/IMG_2059.jpeg" alt="Momen bersama Ibu" width="400px" height="400px">
+                    <img src="img/IMG_2059.jpeg" alt="Momen bersama Ibu">
 
                     <span class="number-page">3</span>
                     <span class="nextprev-btn" data-page="turn-2"><i class="fas fa-angle-right"></i></span>
@@ -67,7 +177,7 @@
 
                 <div class="page-back">
                     <h1 class="title">Penopang Hidup</h1>
-                    <img src="img/IMG_2073.jpeg" alt="Ibu dan Ayah" width="400px" height="400px">
+                    <img src="img/IMG_2073.jpeg" alt="Ibu dan Ayah">
 
                     <span class="number-page">4</span>
                     <span class="nextprev-btn back" data-page="turn-2"><i class="fas fa-angle-left"></i></span>
@@ -103,7 +213,7 @@
 
                     <div class="contact-box">
                         <form action="#">
-                            <img src="img/IMG_0252.jpeg" alt="Kenangan bersama Ibu" width="400px" height="400px">
+                            <img src="img/IMG_0252.jpeg" alt="Kenangan bersama Ibu">
                         </form>
                         <p class="btn1">SAYANG IBU</p>
                     </div>
